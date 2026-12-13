@@ -50,7 +50,7 @@ public class AddItemModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         if (item == null) return generatedLoot;
-        if (context.getRandom().nextFloat() > chance) return generatedLoot;
+        if (chance <= 0.0F || context.getRandom().nextFloat() >= chance) return generatedLoot;
         int count = minCount + (maxCount > minCount ? context.getRandom().nextInt(maxCount - minCount + 1) : 0);
         ItemStack copy = new ItemStack(item, count);
         generatedLoot.add(copy);

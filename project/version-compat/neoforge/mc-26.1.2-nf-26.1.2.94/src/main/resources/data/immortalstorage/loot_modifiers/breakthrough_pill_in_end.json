@@ -7,7 +7,7 @@
     }
   ],
   "item": "immortalstorage:breakthrough_pill",
-  "chance": 0.2,
-  "minCount": 2,
-  "maxCount": 3
+  "chance": 0.06,
+  "minCount": 1,
+  "maxCount": 1
 }

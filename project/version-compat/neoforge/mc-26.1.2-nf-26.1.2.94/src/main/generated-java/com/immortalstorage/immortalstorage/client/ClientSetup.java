@@ -74,6 +74,7 @@ public final class ClientSetup {
         forgeBus.addListener(ClientItemTooltips::onTooltip);
         forgeBus.addListener(XianqiaoPickInput::onPick);
         forgeBus.addListener(ClientRealmSnowfall::onClientTick);
+        forgeBus.addListener(ClientRealmBoundary::tick);
         SpiritStaffBuildPreview.init(forgeBus);
         forgeBus.addListener(com.immortalstorage.immortalstorage.client.render.OneQiBeamRenderer::render);
         forgeBus.addListener(com.immortalstorage.immortalstorage.client.render.DomainExpansionHighlight::render);

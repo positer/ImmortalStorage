@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7814313,
+    "spacing": 45,
+    "separation": 19
+  },
+  "structures": [
+    {
+      "structure": "immortalstorage:cinder_court",
+      "weight": 3
+    },
+    {
+      "structure": "immortalstorage:buried_court",
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7814311,
+    "spacing": 54,
+    "separation": 22
+  },
+  "structures": [
+    {
+      "structure": "immortalstorage:cloud_sect",
+      "weight": 5
+    },
+    {
+      "structure": "immortalstorage:drifting_sect",
+      "weight": 2
+    },
+    {
+      "structure": "immortalstorage:buried_sect",
+      "weight": 3
+    }
+  ]
+}

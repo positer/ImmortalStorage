@@ -181,11 +181,11 @@ public final class TreasureBasinBlockEntity extends com.immortalstorage.immortal
                 selected.sourceSeed(), selected.lootTable());
 
         // Roll the vanilla table, then run the NeoForge global-loot-modifier
-        // chain (where the 0.1.0 25% Ascension Dan, pill, and other injection
+        // chain (where the configured pill and other injection
         // modifiers live) so structure chests honor the same loot rules as a
         // player opening the real chest.
         // Set the queried loot-table id so NeoForge's loot_table_id GLM
-        // condition matches (the 25% Ascension Dan and pill injections gate on
+        // condition matches (the pill injections gate on
         // it); without this the modifier chain silently no-ops.
         LootContext context = new LootContext.Builder(params)
                 .withOptionalRandomSeed(lootSeed)

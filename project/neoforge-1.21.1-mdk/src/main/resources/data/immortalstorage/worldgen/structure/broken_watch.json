@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#minecraft:is_overworld",
+  "start_pool": "immortalstorage:broken_watch",
+  "size": 1,
+  "start_height": {
+    "absolute": 132
+  },
+  "max_distance_from_center": 64,
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "use_expansion_hack": false,
+  "liquid_settings": "ignore_waterlogging"
+}

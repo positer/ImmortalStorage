@@ -7,7 +7,7 @@
     }
   ],
   "item": "immortalstorage:immortal_pill",
-  "chance": 0.5,
+  "chance": 0.03,
   "minCount": 1,
   "maxCount": 1
 }

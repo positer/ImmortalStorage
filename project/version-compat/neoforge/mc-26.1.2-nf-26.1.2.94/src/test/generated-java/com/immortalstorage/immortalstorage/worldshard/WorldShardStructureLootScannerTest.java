@@ -12,6 +12,19 @@ final class WorldShardStructureLootScannerTest {
         com.immortalstorage.immortalstorage.compat.CompatTestBootstrap.bootstrap();
     }
 
+    @Test
+    void ruinsFollowTheirOwnDimensionOnly() {
+        for (String name : java.util.List.of("court", "beast")) {
+            assertEquals(WorldShardMinerModes.NETHER, WorldShardStructureLootScanner.modeFor(
+                    Identifier.parse("immortalstorage:chests/" + name)));
+        }
+        assertEquals(WorldShardMinerModes.END, WorldShardStructureLootScanner.modeFor(Identifier.parse("immortalstorage:chests/end")));
+        for (String id : java.util.List.of("immortalstorage:chests/sect", "immortalstorage:chests/watch",
+                "example:chests/end", "example:chests/court")) {
+            assertEquals(WorldShardMinerModes.OVERWORLD, WorldShardStructureLootScanner.modeFor(Identifier.parse(id)));
+        }
+    }
+
 
     @Test
     void endCityTreasureIsEndScoped() {

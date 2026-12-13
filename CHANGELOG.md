@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.11]
+
+### English
+
+- Explore eight ruin layouts across three dimensions. Discover the vanished immortals’ notes, brush sand at the broken pavilion and gravel by the fossil, and meet surviving sages in new robes.
+- Ruin chests roll at most one pill. Ancient Jade can appear in sects and pavilions. The Treasure Basin now matches all five ruin tables to their home dimensions.
+- Village and fortress supplies are smaller. End cities no longer grant a direct leap to stage six by default.
+- Personal realms gain clearer boundary markers and a visual pulse as tribulations expand the realm.
+
+### 简体中文
+
+- 新区块会生成八种遗址布局。寻找十二段离界残页，在折云亭刷沙、在魔兽遗骸刷沙砾，拜访身披新袍的仙师孑遗。
+- 遗址每箱最多一颗丹药。仙门与两座仙亭有机会获得古玉，聚宝盆按维度采集五组遗址奖励。
+- 调低村庄、下界要塞和末地城的丹药供给，末地城默认不再掉落可直升六阶的飞升丹。
+- 仙窍增加边界标记与渡劫扩张特效。
+
 ## [0.1.10]
 
 ### English

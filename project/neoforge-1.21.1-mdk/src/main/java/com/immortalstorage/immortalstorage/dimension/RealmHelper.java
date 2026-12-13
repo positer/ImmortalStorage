@@ -291,7 +291,7 @@ public final class RealmHelper {
         if (previous != null && Double.compare(previous, size) == 0) return;
         realm.getWorldBorder().setCenter(8.0D, 8.0D);
         realm.getWorldBorder().setSize(size);
-        realm.getWorldBorder().setWarningBlocks(0);
+        realm.getWorldBorder().setWarningBlocks(3);
     }
 
     public static void markModifiedChunk(ServerPlayer owner, BlockPos pos) {

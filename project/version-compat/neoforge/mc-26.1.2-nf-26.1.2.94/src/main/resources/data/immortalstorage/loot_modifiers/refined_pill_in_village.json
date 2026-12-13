@@ -6,29 +6,29 @@
       "terms": [
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/village/village_plains"
+          "loot_table_id": "minecraft:chests/village/village_plains_house"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/village/village_desert"
+          "loot_table_id": "minecraft:chests/village/village_desert_house"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/village/village_savanna"
+          "loot_table_id": "minecraft:chests/village/village_savanna_house"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/village/village_snowy"
+          "loot_table_id": "minecraft:chests/village/village_snowy_house"
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/village/village_taiga"
+          "loot_table_id": "minecraft:chests/village/village_taiga_house"
         }
       ]
     }
   ],
   "item": "immortalstorage:refined_pill",
-  "chance": 0.2,
-  "minCount": 3,
-  "maxCount": 5
+  "chance": 0.1,
+  "minCount": 1,
+  "maxCount": 1
 }

@@ -64,15 +64,15 @@ public final class ImmortalStorageConfig {
         JADE_GUIDE_ARCHAEOLOGY_CHANCE = BUILDER.translation(key("loot.jadeGuideArchaeologyChance"))
                 .comment("Chance for any suspicious sand or suspicious gravel archaeology loot to include Ancient Jade.")
                 .defineInRange("jadeGuideArchaeologyChance", 0.05, 0.0, 1.0);
-        VILLAGE_REFINED_PILL_CHANCE = BUILDER.translation(key("loot.villageRefinedPillChance")).defineInRange("villageRefinedPillChance", 0.20, 0.0, 1.0);
-        VILLAGE_REFINED_PILL_MIN = BUILDER.translation(key("loot.villageRefinedPillMin")).defineInRange("villageRefinedPillMin", 3, 0, 64);
-        VILLAGE_REFINED_PILL_MAX = BUILDER.translation(key("loot.villageRefinedPillMax")).defineInRange("villageRefinedPillMax", 5, 0, 64);
-        NETHER_BREAKTHROUGH_CHANCE = BUILDER.translation(key("loot.netherBreakthroughChance")).defineInRange("netherBreakthroughChance", 0.20, 0.0, 1.0);
-        NETHER_BREAKTHROUGH_MIN = BUILDER.translation(key("loot.netherBreakthroughMin")).defineInRange("netherBreakthroughMin", 2, 0, 16);
-        NETHER_BREAKTHROUGH_MAX = BUILDER.translation(key("loot.netherBreakthroughMax")).defineInRange("netherBreakthroughMax", 3, 0, 16);
+        VILLAGE_REFINED_PILL_CHANCE = BUILDER.translation(key("loot.villageRefinedPillChance")).defineInRange("villageRefinedPillChance", 0.1, 0.0, 1.0);
+        VILLAGE_REFINED_PILL_MIN = BUILDER.translation(key("loot.villageRefinedPillMin")).defineInRange("villageRefinedPillMin", 1, 0, 64);
+        VILLAGE_REFINED_PILL_MAX = BUILDER.translation(key("loot.villageRefinedPillMax")).defineInRange("villageRefinedPillMax", 1, 0, 64);
+        NETHER_BREAKTHROUGH_CHANCE = BUILDER.translation(key("loot.netherBreakthroughChance")).defineInRange("netherBreakthroughChance", 0.04, 0.0, 1.0);
+        NETHER_BREAKTHROUGH_MIN = BUILDER.translation(key("loot.netherBreakthroughMin")).defineInRange("netherBreakthroughMin", 1, 0, 16);
+        NETHER_BREAKTHROUGH_MAX = BUILDER.translation(key("loot.netherBreakthroughMax")).defineInRange("netherBreakthroughMax", 1, 0, 16);
         END_CITY_ASCENSION_CHANCE = BUILDER.translation(key("loot.endCityAscensionChance")).defineInRange("endCityAscensionChance", 0.25, 0.0, 1.0);
-        END_SHIP_IMMORTAL_CHANCE = BUILDER.translation(key("loot.endShipImmortalChance")).defineInRange("endShipImmortalChance", 0.50, 0.0, 1.0);
-        ASCENSION_DAN_CHANCE = BUILDER.translation(key("loot.ascensionDanChance")).defineInRange("ascensionDanChance", 0.05, 0.0, 1.0);
+        END_SHIP_IMMORTAL_CHANCE = BUILDER.translation(key("loot.endShipImmortalChance")).defineInRange("endShipImmortalChance", 0.03, 0.0, 1.0);
+        ASCENSION_DAN_CHANCE = BUILDER.translation(key("loot.ascensionDanChance")).defineInRange("ascensionDanChance", 0.0, 0.0, 1.0);
         BUILDER.pop();
         BUILDER.translation(key("source_blocks")).push("source_blocks");
         SOURCE_ALLOW_OTHER_PLAYER_CLAIM = BUILDER

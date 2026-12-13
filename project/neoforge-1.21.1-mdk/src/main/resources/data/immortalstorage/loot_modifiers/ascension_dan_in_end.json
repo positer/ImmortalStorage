@@ -1,10 +1,13 @@
 {
   "type": "immortalstorage:add_item",
   "conditions": [
-    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/end_city_treasure" }
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/end_city_treasure"
+    }
   ],
   "item": "immortalstorage:ascension_dan",
-  "chance": 0.25,
+  "chance": 0.0,
   "minCount": 1,
   "maxCount": 1
 }

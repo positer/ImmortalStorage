@@ -40,10 +40,10 @@ final class AscensionDanLootContractTest {
     }
 
     @Test
-    void ascensionDanIsTwentyFivePercentInEndCityTreasure() throws IOException {
+    void directStageSkipIsDisabledInEndCityTreasure() throws IOException {
         JsonObject modifier = read("data/immortalstorage/loot_modifiers/ascension_dan_in_end.json");
         assertEquals("immortalstorage:add_item", modifier.get("type").getAsString());
-        assertEquals(0.25f, modifier.get("chance").getAsFloat());
+        assertEquals(0.0f, modifier.get("chance").getAsFloat());
         assertEquals("immortalstorage:ascension_dan", modifier.get("item").getAsString());
         String condition = modifier.getAsJsonArray("conditions").get(0).getAsJsonObject()
                 .get("loot_table_id").getAsString();

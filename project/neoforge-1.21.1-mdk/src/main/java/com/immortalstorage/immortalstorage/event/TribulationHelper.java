@@ -74,8 +74,13 @@ public final class TribulationHelper {
         if (owner == null) return true;
         ImmortalStoragePlayerData data = ImmortalStoragePlayerData.get(owner);
         if (data.completeTribulation(attemptId, dead.getUUID(), owner)) {
-            owner.displayClientMessage(net.minecraft.network.chat.Component.literal(
-                    "Tribulation succeeded. Advanced to the next stage."), true);
+            int stage = data.getStage();
+            int width = (2 * data.getRealmRadiusChunks() + 1) * 16;
+            String message = stage < 9 ? "ruins.immortalstorage.realm.expanded"
+                    : stage == 9 ? "ruins.immortalstorage.realm.open" : "ruins.immortalstorage.realm.complete";
+            owner.displayClientMessage(net.minecraft.network.chat.Component.translatable(message, stage, width), true);
+            owner.level().playSound(null, owner.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, stage >= 9 ? 1.5F : 1.15F);
         }
         return true;
     }

@@ -60,12 +60,16 @@ public final class WorldShardStructureLootScanner {
      * Assign a discovered chest table to the dimension whose structure
      * generates it.  The End and Nether use a fixed, Mojang-defined structure
      * chest set (end city treasure, nether bridge, bastion variants); every
-     * other {@code chests/*} table — including modded structures — belongs to
+     * other {@code chests/*} table except our own dimension-specific ruins belongs to
      * the Overworld.  This keeps each basin mode's window focused on its own
      * dimension instead of diluting End across every chest table.
      */
     static Identifier modeFor(Identifier id) {
         String path = id.getPath();
+        if (ImmortalStorageMod.MODID.equals(id.getNamespace())) {
+            if (path.equals("chests/end")) return WorldShardMinerModes.END;
+            if (path.equals("chests/court") || path.equals("chests/beast")) return WorldShardMinerModes.NETHER;
+        }
         if (path.equals("chests/end_city_treasure")) {
             return WorldShardMinerModes.END;
         }

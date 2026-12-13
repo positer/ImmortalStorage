@@ -7,6 +7,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** Locks the dimension assignment used by native structure-chest discovery. */
 final class WorldShardStructureLootScannerTest {
+    @Test
+    void ruinsFollowTheirOwnDimensionOnly() {
+        for (String name : java.util.List.of("court", "beast")) {
+            assertEquals(WorldShardMinerModes.NETHER, WorldShardStructureLootScanner.modeFor(
+                    ResourceLocation.parse("immortalstorage:chests/" + name)));
+        }
+        assertEquals(WorldShardMinerModes.END, WorldShardStructureLootScanner.modeFor(ResourceLocation.parse("immortalstorage:chests/end")));
+        for (String id : java.util.List.of("immortalstorage:chests/sect", "immortalstorage:chests/watch",
+                "example:chests/end", "example:chests/court")) {
+            assertEquals(WorldShardMinerModes.OVERWORLD, WorldShardStructureLootScanner.modeFor(ResourceLocation.parse(id)));
+        }
+    }
+
 
     @Test
     void endCityTreasureIsEndScoped() {

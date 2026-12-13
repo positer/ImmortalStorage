@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7814314,
+    "spacing": 28,
+    "separation": 11
+  },
+  "structures": [
+    {
+      "structure": "immortalstorage:ashen_beast",
+      "weight": 1
+    }
+  ]
+}

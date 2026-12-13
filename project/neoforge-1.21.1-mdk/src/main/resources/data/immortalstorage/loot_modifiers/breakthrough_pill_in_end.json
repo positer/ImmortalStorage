@@ -1,10 +1,13 @@
 {
   "type": "immortalstorage:add_item",
   "conditions": [
-    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/end_city_treasure" }
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/end_city_treasure"
+    }
   ],
   "item": "immortalstorage:breakthrough_pill",
-  "chance": 0.20,
-  "minCount": 2,
-  "maxCount": 3
+  "chance": 0.06,
+  "minCount": 1,
+  "maxCount": 1
 }

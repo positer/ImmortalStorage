@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 7814312,
+    "spacing": 35,
+    "separation": 14
+  },
+  "structures": [
+    {
+      "structure": "immortalstorage:broken_watch",
+      "weight": 1
+    }
+  ]
+}
