@@ -1,4 +1,5 @@
 {
+  "message.immortalstorage.domain_transfer_failed": "An entity cannot travel between dimensions. Check the domain and try again.",
   "itemGroup.immortalstorage": "ImmortalStorage",
   "key.categories.immortalstorage": "ImmortalStorage",
   "key.immortalstorage.open_storage": "Open ImmortalStorage",

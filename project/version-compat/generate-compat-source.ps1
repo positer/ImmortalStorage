@@ -724,6 +724,9 @@ function Transform-2612([string] $text, [string] $relativePath) {
             'lootTables.get(ResourceKey.create(Registries.LOOT_TABLE, id)).map(net.minecraft.core.Holder.Reference::value).orElse(null)')
     }
 
+    if ($relativePath -match '[\\/]dimension[\\/]DomainExpansionManager\.java$') {
+        $text = $text.Replace('DimensionTransition', 'TeleportTransition').Replace('entity.changeDimension(', 'entity.teleport(')
+    }
     if ($relativePath -match '[\\/]dimension[\\/]RealmHelper\.java$') {
         $text = $text.Replace('player.getRespawnDimension()',
             '(player.getRespawnConfig() == null ? null : player.getRespawnConfig().respawnData().dimension())')

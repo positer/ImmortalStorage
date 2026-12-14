@@ -79,6 +79,7 @@ public class ImmortalStorageMod {
 
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(com.immortalstorage.immortalstorage.locator.ToolLocatorManager::onServerTick);
+        NeoForge.EVENT_BUS.addListener(com.immortalstorage.immortalstorage.dimension.DomainExpansionManager::onServerTick);
         NeoForge.EVENT_BUS.addListener(com.immortalstorage.immortalstorage.locator.ToolLocatorManager::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(com.immortalstorage.immortalstorage.locator.ToolLocatorManager::onChunkUnload);
         NeoForge.EVENT_BUS.addListener(com.immortalstorage.immortalstorage.locator.ToolLocatorManager::onServerStopped);

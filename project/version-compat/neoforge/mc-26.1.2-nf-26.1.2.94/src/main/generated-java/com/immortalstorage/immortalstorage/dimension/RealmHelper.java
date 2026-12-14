@@ -136,6 +136,7 @@ public final class RealmHelper {
         // Mutual exclusion: a player whose domain is expanded must first collapse
         // it before entering the realm, so both states can never coexist.
         DomainExpansionManager.collapseFor(player);
+        if (DomainExpansionManager.isExpanded(player.getUUID())) return false;
         MinecraftServer server = player.level().getServer();
         if (server == null) return false;
         UUID realmId = realmId(player);

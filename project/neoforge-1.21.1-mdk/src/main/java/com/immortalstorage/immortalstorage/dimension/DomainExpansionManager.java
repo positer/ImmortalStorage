@@ -9,7 +9,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -51,6 +59,8 @@ public final class DomainExpansionManager {
     public static final int REALM_CENTER_Z = 0;
 
     private static final Map<UUID, ActiveDomain> ACTIVE = new ConcurrentHashMap<>();
+    private record Pending(ServerPlayer player, BlockPos center, ResourceKey<Level> world, int deadline) {}
+    private static final Map<UUID, Pending> PENDING = new ConcurrentHashMap<>();
     private static final int FLAGS = Block.UPDATE_NONE | Block.UPDATE_KNOWN_SHAPE;
 
     private DomainExpansionManager() {}
@@ -73,6 +83,7 @@ public final class DomainExpansionManager {
             player.sendSystemMessage(Component.literal("Domain Expansion cannot be used inside your realm."));
             return;
         }
+        if (PENDING.containsKey(player.getUUID())) return;
         ActiveDomain existing = ACTIVE.get(player.getUUID());
         if (existing != null) {
             collapse(existing, player);
@@ -84,6 +95,7 @@ public final class DomainExpansionManager {
     /** Collapse any expanded domain for this player.  Safe idempotent no-op. */
     public static void collapseFor(ServerPlayer player) {
         if (player == null) return;
+        PENDING.remove(player.getUUID());
         ActiveDomain domain = ACTIVE.get(player.getUUID());
         if (domain != null) collapse(domain, player);
     }
@@ -115,7 +127,8 @@ public final class DomainExpansionManager {
             return;
         }
 
-        forceLoad(realm, realmCenter);
+        if (!ready(world, worldCenter, realm, realmCenter, radius, player)) return;
+        if (!transfer(realm, realmCenter, world, worldCenter, radius, player)) return;
 
         List<SavedCell> snapshot = capture(world, worldCenter, radius);
         BlockState barrier = com.immortalstorage.immortalstorage.block.ModBlocks.WORLD_BARRIER.get()
@@ -139,7 +152,8 @@ public final class DomainExpansionManager {
             // Cannot restore safely yet; keep the entry for a future retry.
             return;
         }
-        forceLoad(realm, domain.realmCenter());
+        if (!ready(world, domain.worldCenter(), realm, domain.realmCenter(), domain.radius(), trigger)) return;
+        if (!transfer(world, domain.worldCenter(), realm, domain.realmCenter(), domain.radius(), trigger)) return;
 
         swap(world, domain.worldCenter(), realm, domain.realmCenter(), domain.radius(),
                 Blocks.AIR.defaultBlockState());
@@ -158,12 +172,84 @@ public final class DomainExpansionManager {
         return minY >= -64 && maxY < 320;
     }
 
-    private static void forceLoad(ServerLevel level, BlockPos center) {
-        try {
-            level.getChunk(center.getX() >> 4, center.getZ() >> 4, ChunkStatus.FULL, true);
-        } catch (Exception e) {
-            LOG.debug("Force-load chunk for domain failed at {}", center, e);
+    // A FULL terrain chunk can still have its entity file queued for asynchronous IO.
+    // Poll on later ticks instead of blocking the server or swapping an incomplete volume.
+    private static boolean loaded(ServerLevel level, BlockPos center, int radius) {
+        boolean ready = true;
+        for (int x = (center.getX() - radius) >> 4; x <= (center.getX() + radius) >> 4; x++) {
+            for (int z = (center.getZ() - radius) >> 4; z <= (center.getZ() + radius) >> 4; z++) {
+                level.getChunk(x, z, ChunkStatus.FULL, true);
+                ready &= level.areEntitiesLoaded(ChunkPos.asLong(x, z));
+            }
         }
+        return ready;
+    }
+
+    private static boolean ready(ServerLevel world, BlockPos center, ServerLevel realm,
+                                 BlockPos origin, int radius, ServerPlayer player) {
+        boolean complete = loaded(world, center, radius) & loaded(realm, origin, radius);
+        if (complete) {
+            PENDING.remove(player.getUUID());
+        } else {
+            PENDING.putIfAbsent(player.getUUID(), new Pending(player, center, world.dimension(),
+                    world.getServer().getTickCount() + 100));
+        }
+        return complete;
+    }
+
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (PENDING.isEmpty()) return;
+        var server = event.getServer();
+        PENDING.forEach((id, request) -> {
+            ServerPlayer player = request.player();
+            ActiveDomain active = ACTIVE.get(id);
+            if (server.getPlayerList().getPlayer(id) != player || !player.isAlive()
+                    || server.getTickCount() >= request.deadline()
+                    || (active == null && (player.level().dimension() != request.world()
+                    || !player.blockPosition().equals(request.center())))) {
+                PENDING.remove(id);
+                return;
+            }
+            if (active == null) expand(player);
+            else collapse(active, player);
+        });
+    }
+
+    private static boolean eligible(Entity entity, AABB box) {
+        return entity.isAlive() && box.contains(entity.position())
+                && (entity instanceof ItemEntity || entity instanceof LivingEntity && !(entity instanceof Player));
+    }
+
+    // A riding tree travels once, from its root. Never drag a player or an outside passenger.
+    private static boolean transfer(ServerLevel from, BlockPos origin, ServerLevel to,
+                                    BlockPos destination, int radius, ServerPlayer player) {
+        AABB box = new AABB(origin).inflate(radius);
+        List<Entity> roots = from.getEntities((Entity) null, box, e -> !e.isPassenger()
+                && eligible(e, box) && e.getSelfAndPassengers().allMatch(child -> eligible(child, box)));
+        BlockPos offset = destination.subtract(origin);
+        List<Entity> moved = new ArrayList<>();
+        for (Entity root : roots) {
+            Entity result = root.getSelfAndPassengers().anyMatch(e -> to.getEntity(e.getUUID()) != null)
+                    ? null : move(root, to, offset);
+            if (result == null) {
+                // A dimension hook refused travel. Keep the old blocks and undo prior moves.
+                for (Entity previous : moved) {
+                    if (move(previous, from, origin.subtract(destination)) == null) {
+                        LOG.error("Could not return domain entity {}", previous.getUUID());
+                    }
+                }
+                player.sendSystemMessage(Component.translatable("message.immortalstorage.domain_transfer_failed"));
+                return false;
+            }
+            moved.add(result);
+        }
+        return true;
+    }
+
+    private static Entity move(Entity entity, ServerLevel target, BlockPos offset) {
+        return entity.changeDimension(new DimensionTransition(target,
+                entity.position().add(offset.getX(), offset.getY(), offset.getZ()),
+                entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(), DimensionTransition.DO_NOTHING));
     }
 
     /** Serializes the volume in {@code level} so it can be restored exactly. */

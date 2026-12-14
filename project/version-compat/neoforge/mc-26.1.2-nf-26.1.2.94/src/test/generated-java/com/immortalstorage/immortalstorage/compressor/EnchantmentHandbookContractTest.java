@@ -38,6 +38,7 @@ final class EnchantmentHandbookContractTest {
             "assets/immortalstorage/patchouli_books/jade_guide/%s/entries/automation/enchantment_compressor.json";
     private static final String LANG_PATH = "assets/immortalstorage/lang/%s.json";
     private static final List<String> NEW_KEYS = List.of(
+            "message.immortalstorage.domain_transfer_failed",
             "ruins.immortalstorage.realm.expanded",
             "ruins.immortalstorage.realm.open",
             "ruins.immortalstorage.realm.complete",

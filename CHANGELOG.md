@@ -4,6 +4,7 @@
 
 ### English
 
+- Domain Expansion carries creatures and loose items between the realm and the outside world. Players stay in place.
 - Explore eight ruin layouts across three dimensions. Discover the vanished immortals’ notes, brush sand at the broken pavilion and gravel by the fossil, and meet surviving sages in new robes.
 - Ruin chests roll at most one pill. Ancient Jade can appear in sects and pavilions. The Treasure Basin now matches all five ruin tables to their home dimensions.
 - Village and fortress supplies are smaller. End cities no longer grant a direct leap to stage six by default.
@@ -11,6 +12,7 @@
 
 ### 简体中文
 
+- 领域展开和收回时，按当前位置转移范围内的生物和掉落物。玩家留在原维度。
 - 新区块会生成八种遗址布局。寻找十二段离界残页，在折云亭刷沙、在魔兽遗骸刷沙砾，拜访身披新袍的仙师孑遗。
 - 遗址每箱最多一颗丹药。仙门与两座仙亭有机会获得古玉，聚宝盆按维度采集五组遗址奖励。
 - 调低村庄、下界要塞和末地城的丹药供给，末地城默认不再掉落可直升六阶的飞升丹。

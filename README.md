@@ -1,8 +1,8 @@
 # ImmortalStorage · 仙藏
 
-**0.1.11 本地预览 · 仙墟遗址**　从主世界的残破仙门、下界的铸造殿，一路追至末地最后一座观测亭。八种遗址布局散落在新生成的区块中，仙师孑遗偶尔仍在守炉。开启奖励箱，收集十二段双语残页。在仙门与两座仙亭寻找古玉，带上刷子清理亭下积沙和兽骨旁的沙砾。六阶起，仙窍界幕随渡劫逐步退去。下方发布链接仍指向已公开的版本。
+**0.1.11 本地预览 · 仙墟遗址**　从主世界的残破仙门、下界的铸造殿，一路追至末地最后一座观测亭。八种遗址布局散落在新生成的区块中，仙师孑遗偶尔仍在守炉。开启奖励箱，收集十二段双语残页。在仙门与两座仙亭寻找古玉，带上刷子清理亭下积沙和兽骨旁的沙砾。六阶起，仙窍界幕随渡劫逐步退去。领域展开和收回时，范围内的生物与掉落物会随方块往返。下方发布链接仍指向已公开的版本。
 
-**0.1.11 local preview** — Explore eight ruin layouts across three dimensions. Brush sand and gravel, recover Ancient Jade and watch your realm expand after tribulations. Meet the last furnace keepers and collect fragments of the immortals’ departure in newly generated chunks.
+**0.1.11 local preview** — Explore eight ruin layouts across three dimensions. Brush sand and gravel, recover Ancient Jade and watch your realm expand after tribulations. Domain Expansion now carries creatures and dropped items in both directions. Meet the last furnace keepers and collect fragments of the immortals’ departure in newly generated chunks.
 
 0.1.10：整理窄窗和展开侧栏布局，加入六阶仙窍原版选取，并补全机器界面的中英文。详见[更新日志](CHANGELOG.md#0110)。
 
