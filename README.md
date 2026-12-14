@@ -1,14 +1,18 @@
 # ImmortalStorage · 仙藏
 
-**0.1.11 本地预览 · 仙墟遗址**　从主世界的残破仙门、下界的铸造殿，一路追至末地最后一座观测亭。八种遗址布局散落在新生成的区块中，仙师孑遗偶尔仍在守炉。开启奖励箱，收集十二段双语残页。在仙门与两座仙亭寻找古玉，带上刷子清理亭下积沙和兽骨旁的沙砾。六阶起，仙窍界幕随渡劫逐步退去。领域展开和收回时，范围内的生物与掉落物会随方块往返。下方发布链接仍指向已公开的版本。
+**0.1.11 · 仙墟遗址**　从主世界的残破仙门、下界的铸造殿，一路追至末地最后一座观测亭。八种遗址布局散落在新生成的区块中，仙师孑遗偶尔仍在守炉。开启奖励箱，收集十二段双语残页。在仙门与两座仙亭寻找古玉，带上刷子清理亭下积沙和兽骨旁的沙砾。六阶起，仙窍界幕随渡劫逐步退去。领域展开和收回时，范围内的生物与掉落物会随方块往返。
 
-**0.1.11 local preview** — Explore eight ruin layouts across three dimensions. Brush sand and gravel, recover Ancient Jade and watch your realm expand after tribulations. Domain Expansion now carries creatures and dropped items in both directions. Meet the last furnace keepers and collect fragments of the immortals’ departure in newly generated chunks.
+**0.1.11** — Explore eight ruin layouts across three dimensions. Brush sand and gravel, recover Ancient Jade and watch your realm expand after tribulations. Domain Expansion now carries creatures and dropped items in both directions. Meet the last furnace keepers and collect fragments of the immortals’ departure in newly generated chunks.
 
-0.1.10：整理窄窗和展开侧栏布局，加入六阶仙窍原版选取，并补全机器界面的中英文。详见[更新日志](CHANGELOG.md#0110)。
-
-**0.1.10 · NeoForge** · [Latest release / 最新发布: 0.1.10](https://github.com/positer/ImmortalStorage/releases/tag/0.1.10) · [Changelog / 更新日志](CHANGELOG.md) · [English](#english) · [简体中文](#简体中文)
+**0.1.11 · NeoForge** · [Latest release / 最新发布: 0.1.11](https://github.com/positer/ImmortalStorage/releases/tag/0.1.11) · [Changelog / 更新日志](CHANGELOG.md) · [English](#english) · [简体中文](#简体中文)
 
 ![ImmortalStorage](immortalstorage-logo.png)
+
+### [游戏实景图集 · Screenshot gallery](docs/showcase/README.md)
+
+| 仙门遗址 · Ruins | 仙窍储物 · Xianqiao |
+| :---: | :---: |
+| [![浮空仙门](docs/showcase/field-drifting_sect-0.png)](docs/showcase/README.md) | [![仙窍储物](docs/showcase/clean-xian.png)](docs/showcase/README.md) |
 
 ## English
 
@@ -36,6 +40,10 @@ ImmortalStorage is a **cultivation mod for Minecraft** on NeoForge. It takes the
 | 26.1.2 | 26.1.2.94 | 25 |
 
 Install the release JAR that matches your game version in the instance's mods directory, on both client and server, and keep one ImmortalStorage JAR per instance. Patchouli is embedded, so the handbook needs no separate installation. Back up worlds before updating.
+
+### What is new in 0.1.11
+
+Explore ruins in newly generated chunks, uncover the story of the Immortal Ruin, and brush buried finds. Domain Expansion carries creatures and loose items across dimensions. [See all changes](CHANGELOG.md#0111).
 
 ### What is new in 0.1.10
 
@@ -200,6 +208,10 @@ Both targets integrate with their matching AE2, Refined Storage, JEI and Curios 
 | 26.1.2 | 26.1.2.94 | 25 |
 
 将对应版本的发行 JAR 安装到客户端与服务端实例的 mods 目录，每个实例只保留一个仙藏 JAR。已内置 Patchouli，手册无需另装依赖。更新前请备份世界。
+
+### 0.1.11 新增内容
+
+在新生成区块探索遗址，用刷子发掘遗物，从残页拼出仙墟的来历。领域展开和收回可携带范围内的生物与掉落物。[完整更新日志](CHANGELOG.md#0111)。
 
 ### 0.1.10 新增内容
 
