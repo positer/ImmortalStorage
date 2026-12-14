@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "minecraft:diamond",
+    "count": 6
+  },
+  "gives": {
+    "id": "immortalstorage:spirit_crystal",
+    "count": 6
+  },
+  "max_uses": 6,
+  "xp": 10,
+  "reputation_discount": 0.05,
+  "additional_wants": {
+    "id": "immortalstorage:true_yuan",
+    "count": 20
+  }
+}

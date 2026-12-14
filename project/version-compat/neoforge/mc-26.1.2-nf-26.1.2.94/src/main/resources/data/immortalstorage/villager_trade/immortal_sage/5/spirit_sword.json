@@ -1,0 +1,23 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 32
+  },
+  "gives": {
+    "id": "immortalstorage:spirit_sword",
+    "count": 1
+  },
+  "max_uses": 10,
+  "xp": 10,
+  "reputation_discount": 0.05,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:enchant_with_levels",
+      "levels": {
+        "type": "minecraft:uniform",
+        "min": 15,
+        "max": 29
+      }
+    }
+  ]
+}

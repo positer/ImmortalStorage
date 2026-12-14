@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "immortalstorage:crude_spirit_iron",
+    "count": 16
+  },
+  "gives": {
+    "id": "immortalstorage:spirit_iron",
+    "count": 16
+  },
+  "max_uses": 8,
+  "xp": 6,
+  "reputation_discount": 0.05,
+  "additional_wants": {
+    "id": "minecraft:emerald",
+    "count": 5
+  }
+}

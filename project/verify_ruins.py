@@ -19,9 +19,15 @@ def verify(read):
         json.loads(read("assets/immortalstorage/lang/" + lang + ".json"))
         for lang in ["zh_cn", "en_us"]
     ]
+    assert data("tags/worldgen/structure/ruins")["values"] == [
+        "#" + NS + "ruins_" + group for group in GRIDS
+    ]
     seen = set()
     for group in GRIDS:
         grid = data("worldgen/structure_set/ruins_" + group)
+        assert data("tags/worldgen/structure/ruins_" + group)["values"] == [
+            entry["structure"] for entry in grid["structures"]
+        ]
         place = grid["placement"]
         assert place["spacing"] > place["separation"] > 0 and place["salt"] not in seen
         seen.add(place["salt"])
@@ -110,6 +116,8 @@ def verify(read):
             assert len(t["entities"]) == i
             if i:
                 ent = t["entities"][0]
+                assert ent["nbt"]["Xp"] > 0 and "Offers" not in ent["nbt"]
+                assert ent["nbt"]["VillagerData"]["level"] == 1
                 assert (
                     str(ent["nbt"]["VillagerData"]["profession"])
                     == NS + "immortal_sage"
@@ -124,9 +132,32 @@ def verify(read):
             print(ident, size, len(blocks), "OK")
 
 
+def verify_sage_trades(read):
+    expected = [
+        ["spirit_iron", "crude_pill_embryo"],
+        ["crude_pill", "spirit_iron"],
+        ["crude_spirit_iron", "spirit_crystal"],
+        ["spirit_core"],
+        ["spirit_sword"],
+    ]
+    for level, products in enumerate(expected, 1):
+        key = f"data/immortalstorage/trade_set/immortal_sage/level_{level}.json"
+        group = json.loads(read(key))
+        assert group["amount"] == len(group["trades"]) == len(products)
+        for ident, item in zip(group["trades"], products):
+            assert ident.startswith(NS)
+            trade = json.loads(read("data/immortalstorage/villager_trade/" + ident[len(NS):] + ".json"))
+            assert trade["gives"]["id"] == NS + item
+            assert trade["max_uses"] > 0 and trade["xp"] > 0
+            if level == 1:
+                assert trade["wants"]["id"] == "minecraft:emerald"
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         verify(lambda key: (ROOT / key).read_bytes())
+        target = Path("project/version-compat/neoforge/mc-26.1.2-nf-26.1.2.94/src/main/resources")
+        verify_sage_trades(lambda key: (target / key).read_bytes())
     for name in sys.argv[1:]:
         with zipfile.ZipFile(name) as jar:
             assert not any(
@@ -139,3 +170,6 @@ if __name__ == "__main__":
                 k = "assets/immortalstorage/textures/item/" + icon + ".png"
                 assert jar.read(k) == (ROOT / k).read_bytes()
             verify(jar.read)
+            adapter = json.loads(jar.read("META-INF/immortalstorage/version-adapter.json"))
+            if adapter["minecraft_version"] == "26.1.2":
+                verify_sage_trades(jar.read)

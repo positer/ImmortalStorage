@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -41,7 +42,16 @@ public final class ModVillagers {
                     holder -> holder.is(IMMORTAL_FURNACE_POI_KEY),
                     holder -> holder.is(IMMORTAL_FURNACE_POI_KEY),
                     ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_FLETCHER,
-                    new Int2ObjectOpenHashMap<>()));
+                    sageTradeSets()));
+
+    private static Int2ObjectOpenHashMap<ResourceKey<TradeSet>> sageTradeSets() {
+        var levels = new Int2ObjectOpenHashMap<ResourceKey<TradeSet>>();
+        for (int level = 1; level <= 5; level++) {
+            levels.put(level, ResourceKey.create(Registries.TRADE_SET,
+                    Identifier.fromNamespaceAndPath(ImmortalStorageMod.MODID, "immortal_sage/level_" + level)));
+        }
+        return levels;
+    }
 
     private ModVillagers() {
     }

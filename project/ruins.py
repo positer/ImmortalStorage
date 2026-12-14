@@ -734,7 +734,12 @@ def generate():
                 terrain_adaptation="beard_thin",
             )
         save("worldgen/structure/" + name, conf)
+    save("tags/worldgen/structure/ruins", dict(values=["#" + NS + "ruins_" + g for g in GRIDS]))
     for i, (group, (spacing, separation)) in enumerate(GRIDS.items()):
+        save(
+            "tags/worldgen/structure/ruins_" + group,
+            dict(values=[NS + name for g, name, *_ in SITES if g == group]),
+        )
         placement = dict(
             type="minecraft:random_spread",
             salt=7814311 + i,

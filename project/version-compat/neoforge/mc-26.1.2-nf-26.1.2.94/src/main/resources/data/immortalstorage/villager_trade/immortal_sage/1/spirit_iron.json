@@ -1,0 +1,27 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": {
+      "type": "minecraft:uniform",
+      "min": 5,
+      "max": 6
+    }
+  },
+  "gives": {
+    "id": "immortalstorage:spirit_iron",
+    "count": 1
+  },
+  "max_uses": 12,
+  "xp": 5,
+  "reputation_discount": 0.05,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_count",
+      "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      }
+    }
+  ]
+}
