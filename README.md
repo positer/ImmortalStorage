@@ -1,13 +1,23 @@
 # ImmortalStorage · 仙藏
 
-**0.1.12 开发版 · Development build**　修复 26.1.2 仙师孑遗的交易。使用 `/locate structure #immortalstorage:ruins` 查找当前维度最近的遗址。
-Sage trading is restored on 26.1.2. Use `/locate structure #immortalstorage:ruins` to find the nearest ruin in your dimension. [分类与 ID / Structure IDs](CHANGELOG.md#0112)
+**0.1.12 · 仙师交易与遗址定位 / Sage trades and ruin locations**　修复 26.1.2 仙师孑遗的交易。使用 `/locate structure #immortalstorage:ruins` 查找当前维度最近的遗址。
+Sage trading is restored on 26.1.2. Use `/locate structure #immortalstorage:ruins` to find the nearest ruin in your dimension.
+
+| 维度 / Dimension | 分类 / Tag | 结构 ID / IDs (immortalstorage:) |
+| --- | --- | --- |
+| 主世界 / Overworld | #immortalstorage:ruins_sect | cloud_sect, drifting_sect, buried_sect |
+| 主世界 / Overworld | #immortalstorage:ruins_watch | broken_watch |
+| 下界 / Nether | #immortalstorage:ruins_court | cinder_court, buried_court |
+| 下界 / Nether | #immortalstorage:ruins_beast | ashen_beast |
+| 末地 / End | #immortalstorage:ruins_end | last_watch |
+
+`/locate structure immortalstorage:cloud_sect` 可定位地表仙门。 / Use this command to locate a surface sect.
 
 **0.1.11 · 仙墟遗址**　从主世界的残破仙门、下界的铸造殿，一路追至末地最后一座观测亭。八种遗址布局散落在新生成的区块中，仙师孑遗偶尔仍在守炉。开启奖励箱，收集十二段双语残页。在仙门与两座仙亭寻找古玉，带上刷子清理亭下积沙和兽骨旁的沙砾。六阶起，仙窍界幕随渡劫逐步退去。领域展开和收回时，范围内的生物与掉落物会随方块往返。
 
 **0.1.11** — Explore eight ruin layouts across three dimensions. Brush sand and gravel, recover Ancient Jade and watch your realm expand after tribulations. Domain Expansion now carries creatures and dropped items in both directions. Meet the last furnace keepers and collect fragments of the immortals’ departure in newly generated chunks.
 
-**0.1.11 · NeoForge** · [Latest release / 最新发布: 0.1.11](https://github.com/positer/ImmortalStorage/releases/tag/0.1.11) · [Changelog / 更新日志](CHANGELOG.md) · [English](#english) · [简体中文](#简体中文)
+**0.1.12 · NeoForge** · [Latest release / 最新发布: 0.1.12](https://github.com/positer/ImmortalStorage/releases/tag/0.1.12) · [Changelog / 更新日志](CHANGELOG.md) · [English](#english) · [简体中文](#简体中文)
 
 ![ImmortalStorage](immortalstorage-logo.png)
 

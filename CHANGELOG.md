@@ -4,21 +4,13 @@
 
 ### English
 
-Restored all five sage trade levels on 26.1.2. Locate any ruin in the current dimension with `/locate structure #immortalstorage:ruins`. Only some ruins have a sage.
+- Restored all five trade levels for surviving sages on Minecraft 26.1.2. Trading on 1.21.1 is unchanged.
+- Use `/locate structure #immortalstorage:ruins` to find the nearest ruin in your dimension or `/locate structure #immortalstorage:ruins_sect` to find a sect. All eight structure IDs and generation rates are unchanged. Only some ruins have a sage.
 
 ### 简体中文
 
-修复 26.1.2 仙师孑遗缺少交易的问题。1.21.1 沿用原有事件交易。八种遗址保留原 ID、生成间距与权重。定位遗址不保证其中有仙师。
-
-| 维度 / Dimension | 分类 / Tag | 结构 ID / IDs (immortalstorage:) |
-| --- | --- | --- |
-| 主世界 / Overworld | #immortalstorage:ruins_sect | cloud_sect, drifting_sect, buried_sect |
-| 主世界 / Overworld | #immortalstorage:ruins_watch | broken_watch |
-| 下界 / Nether | #immortalstorage:ruins_court | cinder_court, buried_court |
-| 下界 / Nether | #immortalstorage:ruins_beast | ashen_beast |
-| 末地 / End | #immortalstorage:ruins_end | last_watch |
-
-指定单体使用 `/locate structure immortalstorage:cloud_sect`，按类别使用 `/locate structure #immortalstorage:ruins_sect`。
+- 修复 Minecraft 26.1.2 中仙师孑遗无法交易的问题，恢复全部五级交易。1.21.1 的交易保持不变。
+- 使用 `/locate structure #immortalstorage:ruins` 查找当前维度最近的遗址，或用 `/locate structure #immortalstorage:ruins_sect` 查找仙门。八种遗址的 ID 和生成概率保持不变，只有部分遗址有仙师驻守。
 
 ## [0.1.11]
 
